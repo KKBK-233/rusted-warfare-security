@@ -1,0 +1,15 @@
+# 本地运行数据及安装包由使用者自行管理
+*.class
+*.jar
+*.dll
+*.exe
+*.log
+preferences.ini
+saves/
+replays/
+cache/
+local-evidence/
+target/
+build/
+.idea/
+.vscode/

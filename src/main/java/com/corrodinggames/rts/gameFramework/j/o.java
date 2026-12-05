@@ -1,0 +1,16 @@
+package com.corrodinggames.rts.gameFramework.j;
+
+import java.util.TimerTask;
+
+class o extends TimerTask {
+   int a;
+
+   o(int var1) {
+      this.a = var1;
+   }
+
+   @Override
+   public void run() {
+      n.a(this.a, -1);
+   }
+}

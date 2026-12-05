@@ -1,0 +1,56 @@
+package com.corrodinggames.rts.gameFramework.utility;
+
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+class v implements Iterator {
+   private int b;
+   private int c;
+   private int d;
+
+   private v(u var1) {
+      this.a = var1;
+      this.b = this.a.b;
+      this.c = -1;
+      this.d = u.a(this.a);
+   }
+
+   @Override
+   public boolean hasNext() {
+      return this.b != 0;
+   }
+
+   public com.corrodinggames.rts.game.units.am a() {
+      u var1 = this.a;
+      int var2 = this.b;
+      if (u.b(var1) != this.d) {
+         throw new ConcurrentModificationException();
+      }
+
+      if (var2 == 0) {
+         throw new NoSuchElementException();
+      }
+
+      this.b = var2 - 1;
+      return var1.c[this.c = var1.b - var2];
+   }
+
+   @Override
+   public void remove() {
+      com.corrodinggames.rts.game.units.am[] var1 = this.a.c;
+      int var2 = this.c;
+      if (u.c(this.a) != this.d) {
+         throw new ConcurrentModificationException();
+      }
+
+      if (var2 < 0) {
+         throw new IllegalStateException();
+      }
+
+      System.arraycopy(var1, var2 + 1, var1, var2, this.b);
+      var1[--this.a.b] = null;
+      this.c = -1;
+      this.d = u.d(this.a);
+   }
+}
